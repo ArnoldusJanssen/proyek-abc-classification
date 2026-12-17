@@ -1,0 +1,10 @@
+<h1><%= product.name %></h1>
+<p>Kategori: <%= product.category ? product.category.name : '-' %> | Stok: <%= product.stock %> | Demand: <%= product.demand %> | Harga: Rp <%= product.unitPrice.toLocaleString('id-ID') %></p>
+<h2>Posisi dalam Klasifikasi ABC</h2>
+<table>
+  <tr><td>Usage Value (D × C)</td><td>Rp <%= me.uv.toLocaleString('id-ID') %></td></tr>
+  <tr><td>% Kumulatif</td><td><%= me.cumPct.toFixed(1) %>%</td></tr>
+  <tr><td>Kelas</td><td><span class="badge <%= me.kelas === 'A' ? 'aman' : (me.kelas === 'B' ? 'badge-b' : 'reorder') %>"><%= me.kelas %></span></td></tr>
+</table>
+<p><em>Kelas A = pengendalian ketat & prioritas utama, B = sedang, C = longgar.</em></p>
+<a href="/products">← Kembali</a>

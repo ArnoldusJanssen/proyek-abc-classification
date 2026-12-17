@@ -1,0 +1,17 @@
+<h1>📊 Dashboard Klasifikasi ABC</h1>
+<p><%= engineInfo %></p>
+<p>Kelas A: <strong><%= countA %></strong> | Kelas B: <strong><%= countB %></strong> | Kelas C: <strong><%= countC %></strong> produk</p>
+<table>
+  <tr><th>#</th><th>Produk</th><th>Kategori</th><th>UV</th><th>% Kumulatif</th><th>Kelas</th><th></th></tr>
+  <% classified.forEach((c, i) => { %>
+    <tr>
+      <td><%= i + 1 %></td>
+      <td><%= c.product.name %></td>
+      <td><%= c.product.category.name %></td>
+      <td>Rp <%= c.uv.toLocaleString('id-ID') %></td>
+      <td><%= c.cumPct.toFixed(1) %>%</td>
+      <td><span class="badge <%= c.kelas === 'A' ? 'aman' : (c.kelas === 'B' ? 'badge-b' : 'reorder') %>"><%= c.kelas %></span></td>
+      <td><a href="/products/<%= c.product.id %>">Lihat</a></td>
+    </tr>
+  <% }) %>
+</table>

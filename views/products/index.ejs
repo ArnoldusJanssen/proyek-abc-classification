@@ -1,0 +1,19 @@
+<h1>Kelola Produk</h1>
+<a class="btn btn-primary" href="/products/create">+ Tambah</a>
+<table>
+  <tr><th>Nama</th><th>Kategori</th><th>Stok</th><th>Demand</th><th>Aksi</th></tr>
+  <% products.forEach(p => { %>
+    <tr>
+      <td><a href="/products/<%= p.id %>"><%= p.name %></a></td>
+      <td><%= p.category.name %></td>
+      <td><%= p.stock %></td>
+      <td><%= p.demand %></td>
+      <td>
+        <a class="btn" href="/products/<%= p.id %>/edit">Edit</a>
+        <form action="/products/<%= p.id %>?_method=DELETE" method="POST" style="display:inline">
+          <button class="btn btn-danger">Hapus</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</table>

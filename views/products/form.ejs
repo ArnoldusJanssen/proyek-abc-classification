@@ -1,0 +1,16 @@
+<h1><%= product ? 'Edit' : 'Tambah' %> Produk</h1>
+<% if (errors) { %><ul class="error"><% errors.forEach(e => { %><li><%= e.message %></li><% }) %></ul><% } %>
+<form action="<%= product ? '/products/' + product.id + '?_method=PUT' : '/products' %>" method="POST">
+  <label>Nama: <input type="text" name="name" value="<%= product ? product.name : '' %>" required></label><br><br>
+  <label>Stok: <input type="number" name="stock" value="<%= product ? product.stock : '' %>" required></label><br><br>
+  <label>Demand D (unit/tahun): <input type="number" name="demand" value="<%= product ? product.demand : '' %>" required></label><br><br>
+  <label>Harga per unit C (Rp): <input type="number" name="unitPrice" value="<%= product ? product.unitPrice : '' %>" required></label><br><br>
+  <label>Kategori:
+    <select name="categoryId" required>
+      <% categories.forEach(c => { %>
+        <option value="<%= c.id %>" <%= product && product.categoryId === c.id ? 'selected' : '' %>><%= c.name %></option>
+      <% }) %>
+    </select>
+  </label><br><br>
+  <button class="btn btn-primary">Simpan</button> <a href="/products">Batal</a>
+</form>

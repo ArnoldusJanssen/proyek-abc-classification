@@ -1,0 +1,28 @@
+<h1>🧮 Kalkulator Klasifikasi ABC</h1>
+<div class="formula">UV = D × C → urutkan terbesar → % kumulatif → A ≤ batas A, B ≤ batas B, sisanya C</div>
+<form action="/calculator" method="POST">
+  <label>Batas Kelas A (%): <input type="number" name="batasA" value="<%= batasA %>" min="1" max="99"></label>
+  &nbsp;
+  <label>Batas Kelas B (%): <input type="number" name="batasB" value="<%= batasB %>" min="1" max="99"></label><br><br>
+  <p>Ketik satu produk per baris, format: <code>Nama, Demand, Harga</code></p>
+  <textarea name="items" rows="8" style="width:100%" placeholder="Mouse, 2400, 150000
+Keyboard, 1200, 450000
+Pulpen, 9600, 25000"><%= raw %></textarea><br><br>
+  <button class="btn btn-primary" type="submit">Analisis ABC</button>
+</form>
+<% if (error) { %><p class="error"><%= error %></p><% } %>
+<% if (result) { %>
+  <h2>Hasil Klasifikasi</h2>
+  <table>
+    <tr><th>#</th><th>Item</th><th>UV (D×C)</th><th>% Kumulatif</th><th>Kelas</th></tr>
+    <% result.forEach((r, i) => { %>
+      <tr>
+        <td><%= i + 1 %></td>
+        <td><%= r.product.name %></td>
+        <td>Rp <%= r.uv.toLocaleString('id-ID') %></td>
+        <td><%= r.cumPct.toFixed(1) %>%</td>
+        <td><span class="badge <%= r.kelas === 'A' ? 'aman' : (r.kelas === 'B' ? 'badge-b' : 'reorder') %>"><%= r.kelas %></span></td>
+      </tr>
+    <% }) %>
+  </table>
+<% } %>
