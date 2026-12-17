@@ -37,7 +37,3 @@ buka http://localhost:3000
 
 
 Database `inventory.db` dibuat otomatis beserta data contoh (10 produk, 4 kategori).
-
-Nah, sekarang yang penting: pesan minta ijo ke monitoring udah dibales belum? Kalau udah ijo, langsung gas trial + submit. Kalau belum, nunggu dulu — jangan submit sebelum di-approve 📨
-
-Kalau laporan kelompoknya butuh bagian "pembahasan hasil" juga, bilang aja — gua bisa bantu draf dari angka simulasi di atas 📊
